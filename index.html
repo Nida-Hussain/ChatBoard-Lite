@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBoard Lite</title>
+    <style>
+      :root {
+        --bg-page: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-header: #0f172a;
+        --bg-header-secondary: #1e293b;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --border-light: #f1f5f9;
+        --accent: #3b82f6;
+        --accent-dark: #2563eb;
+        --accent-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
+        --error-bg: #fef2f2;
+        --error-text: #dc2626;
+        --anonymous-bg: #f5f3ff;
+        --anonymous-text: #7c3aed;
+        --input-border: #e2e8f0;
+        --input-bg: #ffffff;
+        --input-text: #1e293b;
+        --text-on-dark: #ffffff;
+        --text-on-dark-secondary: rgba(255,255,255,0.45);
+        --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        --skeleton-bg: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      }
+      [data-theme="dark"] {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --bg-header: #020617;
+        --bg-header-secondary: #0f172a;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --border: #334155;
+        --border-light: #1e293b;
+        --error-bg: rgba(239,68,68,0.15);
+        --error-text: #fca5a5;
+        --anonymous-bg: rgba(139,92,246,0.15);
+        --anonymous-text: #a78bfa;
+        --input-border: #334155;
+        --input-bg: #1e293b;
+        --input-text: #f1f5f9;
+        --card-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        --skeleton-bg: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      }
+      .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+      .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+      .card-hover:hover .delete-btn { opacity: 1 !important; }
+      .delete-btn:hover { opacity: 1 !important; background: #fef2f2 !important; }
+      [data-theme="dark"] .delete-btn:hover { background: rgba(239,68,68,0.2) !important; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg-page); color: var(--text-primary); font-family: Inter, sans-serif; transition: background 0.3s, color 0.3s; }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
